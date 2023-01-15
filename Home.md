@@ -21,7 +21,7 @@ After downloading the software, untar-gunzip at its permanent location, ie. /usr
 
 EVM requires genome sequences in Fasta format and all gene structures and alignment evidences described in [GFF3](http://www.sequenceontology.org/gff3.shtml) format.
 
-Sample data corresponding to the Rice genome are provided in the EVM distribution and can be downloaded as EVM_sample_data_Rice.tar.gz
+Sample data corresponding to the Rice genome are provided in the EVM distribution and can be downloaded as [EVM_sample_data_Rice.tar.gz](https://github.com/EVidenceModeler/EVM_sample_data)
 
 
 ## The Evidence Weights File
@@ -77,7 +77,7 @@ Contig1 glimmerHMM      CDS     59307   59941   .       +       1       ID=cds_o
 
 
 
->Special requirements for EVM GFF3: The structure of the gene prediction format is gene->(mRNA->(exon->cds(?))(\+) )(\+) . What is meant by this is that more than one mRNA can link to a gene, and each mRNA has one or more exons, each exon having at most one CDS segment but perhaps no CDS segment if it's entirely untranslated (UTR).   The child/parent relationships between the features are indicated by the Parent= part in the 9th field.  The identifiers for gene's, mRNA's, and exon's need to be unique.  The CDS identifier does not need to be unique.  Also, if an exon is shared among two different transcripts, be sure to duplicate them and present them as distinct exon features with unique ids.  EVM doesn't consider evidence for alternative splicing.  Validate your gene predictions gff3 file using the included script: $EVM_BASE_DIR/EvmUtils/gff3_gene_prediction_file_validator.pl .  Recommended genefinders for eukaryotic genefinding include http://www.cbcb.umd.edu/software/GlimmerHMM[GlimmerHMM], http://homepage.mac.com/iankorf/[SNAP], http://augustus.gobics.de/[Augustus], http://exon.biology.gatech.edu/hmmchoice.html[GeneMarkHMM], and http://linux1.softberry.com/berry.phtml?topic=fgenesh&group=programs&subgroup=gfind[FGeneSH].
+>Special requirements for EVM GFF3: The structure of the gene prediction format is gene->(mRNA->(exon->cds(?))(\+) )(\+) . What is meant by this is that more than one mRNA can link to a gene, and each mRNA has one or more exons, each exon having at most one CDS segment but perhaps no CDS segment if it's entirely untranslated (UTR).   The child/parent relationships between the features are indicated by the Parent= part in the 9th field.  The identifiers for gene's, mRNA's, and exon's need to be unique.  The CDS identifier does not need to be unique.  Also, if an exon is shared among two different transcripts, be sure to duplicate them and present them as distinct exon features with unique ids.  EVM doesn't consider evidence for alternative splicing.  Validate your gene predictions gff3 file using the included script: $EVM_BASE_DIR/EvmUtils/gff3_gene_prediction_file_validator.pl .  Recommended genefinders for eukaryotic genefinding include [[GlimmerHMM]](http://www.cbcb.umd.edu/software/GlimmerHMM), [SNAP](http://homepage.mac.com/iankorf/), [Augustus](http://augustus.gobics.de/), [GeneMarkHMM](http://exon.biology.gatech.edu/hmmchoice.html), and [FGeneSH](http://linux1.softberry.com/berry.phtml?topic=fgenesh&group=programs&subgroup=gfind).
 
 The GFF3 format for alignments (protein or ESTs) should be described by an alternative GFF3 format that looks like so:
 
@@ -119,7 +119,7 @@ A simple example is provided with the EVM distribution.  Larger data sets are pr
 
 ## Incorporating RNA-Seq data
 
-If you have RNA-Seq data and have reconstructed transcripts using a method such as http://cole-trapnell-lab.github.io/cufflinks/[Cufflinks] or http://pasapipeline.github.io[PASA], you can use http://transdecoder.github.io[TransDecoder] to identify likely coding regions and to prepare a GFF3 file corresponding to the corresponding protein-coding gene structures.  This GFF3 file (with the genome as the reference coordinate system) should be provided to EVM as the evidence type 'OTHER_PREDICTION'.
+If you have RNA-Seq data and have reconstructed transcripts using a method such as [Stringtie](https://ccb.jhu.edu/software/stringtie/) or [PASA](http://pasapipeline.github.io), you can use [TransDecoder](http://transdecoder.github.io) to identify likely coding regions and to prepare a GFF3 file corresponding to the corresponding protein-coding gene structures.  This GFF3 file (with the genome as the reference coordinate system) should be provided to EVM as the evidence type 'OTHER_PREDICTION'.
 
 
 ## Running EVM
@@ -174,7 +174,9 @@ The commands are written to the *commands.list* file as stdout.  These commands 
 
 If you would must run the commands serially and locally, run the following:
 
+```
      $EVM_HOME/EvmUtils/execute_EVM_commands.pl commands.list | tee run.log
+```
 
 The exit value (0 for success) for each command is reported by stdout and captured in the *run.log* file above.
 
@@ -219,12 +221,12 @@ You can combine these gff3 files into a single output file like so:
 
 ## Referencing EVM
 
-Haas et al. Automated eukaryotic gene structure annotation using EVidenceModeler and the Program to Assemble Spliced Alignments.  http://genomebiology.com/2008/9/1/R7[Genome Biology 2008, 9:R7doi:10.1186/gb-2008-9-1-r7.]
+Haas et al. Automated eukaryotic gene structure annotation using EVidenceModeler and the Program to Assemble Spliced Alignments.  [Genome Biology 2008, 9:R7doi:10.1186/gb-2008-9-1-r7.](http://genomebiology.com/2008/9/1/R7)
 
 
 ## Email Lists
 
-- Visit and use our Google group: https://groups.google.com/forum/\#!forum/evidencemodeler-users[https://groups.google.com/forum/#!forum/evidencemodeler-users] for assistance and subscribe for announcements of new releases.
+- Visit and use our Google group: [https://groups.google.com/forum/\#!forum/evidencemodeler-users](https://groups.google.com/forum/#!forum/evidencemodeler-users) for assistance and subscribe for announcements of new releases.
 
 
 
