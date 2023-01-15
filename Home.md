@@ -1,6 +1,6 @@
 # EVidenceModeler (EVM)
 
-<img src="https://raw.githubusercontent.com/wiki/EVidenceModeler/EVidenceModeler/logo/evm.jpg" height=100 />
+<img src="https://raw.githubusercontent.com/wiki/EVidenceModeler/EVidenceModeler/logo/evm.jpg" height=200 />
 
 ## Introduction to EVM
 
