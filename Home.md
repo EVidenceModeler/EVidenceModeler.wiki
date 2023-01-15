@@ -2,17 +2,6 @@
 
 <img src="https://raw.githubusercontent.com/wiki/EVidenceModeler/EVidenceModeler/logo/evm.jpg" height=100 />
 
-## Contents
-
-- <<A_intro, Introduction to EVM>>
-- <<Obtaining_EVM, Obtaining and Installing EVM>>
-- <<Preparing_inputs, Preparing Inputs to EVM>>
-- <<Incorp_RNASEQ, Incorporating RNA-Seq data>>
-- <<Running_EVM, Running EVM>>
-
-- <<Referencing_EVM, Referencing EVM>>
-- <<Email_Lists, Email lists>>
-
 ## Introduction to EVM
 
 The EVidenceModeler (aka EVM) software combines ab intio gene predictions and protein and transcript alignments into weighted consensus gene structures.  EVM provides a flexible and intuitive framework for combining diverse evidence types into a single automated gene structure annotation system. 
