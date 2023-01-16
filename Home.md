@@ -21,7 +21,7 @@ After downloading the software, untar-gunzip at its permanent location, ie. /usr
 
 EVM requires genome sequences in Fasta format and all gene structures and alignment evidences described in [GFF3](http://www.sequenceontology.org/gff3.shtml) format.
 
-Sample data corresponding to the Rice genome are provided in the EVM distribution and can be downloaded as [EVM_sample_data_Rice.tar.gz](https://github.com/EVidenceModeler/EVM_sample_data)
+Sample data corresponding to the Rice genome are provided in the EVM distribution and can be downloaded as [EVM_sample_data](https://github.com/EVidenceModeler/EVM_sample_data) by running 'make large_sample_data' in the EVM software base directory.
 
 
 ## The Evidence Weights File
