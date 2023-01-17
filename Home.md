@@ -11,7 +11,8 @@ Inputs to EVM include the genome sequence, gene predictions and alignment data i
 ## Obtaining and Installing EVM
 
 
-[Download EVM](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
+EVM can easily be obtained from the [GitHub EVM Release site](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
+
 After downloading the software, untar-gunzip at its permanent location, ie. /usr/local/bin  This location will be referred to below as $EVM_HOME.
 
 Run 'make' in the software base directory to compile the included ParaFly plugin for parallel command execution.
@@ -55,8 +56,10 @@ Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	179	201	60.87	+	.	ID=matc
 ...
 ```
 
+[Format converters for popular gene predictors and alignment utilities](EVM format converters) are available in EVM.  If it's missing one, just [ask and provide an example](https://groups.google.com/forum/#!forum/evidencemodeler-users).
 
-Larger sample data corresponding to the Rice genome are available and can be downloaded as [EVM_sample_data](https://github.com/EVidenceModeler/EVM_sample_data) by running 'make large_sample_data' in the EVM software base directory.
+
+>Larger sample data corresponding to the Rice genome are available and can be downloaded as [EVM_sample_data](https://github.com/EVidenceModeler/EVM_sample_data) by running 'make large_sample_data' in the EVM software base directory.
 
 
 ## The Evidence Weights File
@@ -259,7 +262,7 @@ You can combine these gff3 files into a single output file like so:
 Haas et al. Automated eukaryotic gene structure annotation using EVidenceModeler and the Program to Assemble Spliced Alignments.  [Genome Biology 2008, 9:R7doi:10.1186/gb-2008-9-1-r7.](http://genomebiology.com/2008/9/1/R7)
 
 
-## Email Lists
+## Google forum for EVM discussion and technical support
 
 - Visit and use our Google group: [https://groups.google.com/forum/\#!forum/evidencemodeler-users](https://groups.google.com/forum/#!forum/evidencemodeler-users) for assistance and subscribe for announcements of new releases.
 
