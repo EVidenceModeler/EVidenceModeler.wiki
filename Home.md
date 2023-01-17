@@ -138,23 +138,10 @@ Run EVM like so:
     
 >To reduce memory requirements, the *--segmentSize* parameter should be set to less than 1 Mb.  The *--overlapSize* should be set to a length at least one or two expected gene lengths, to minimize the likelihood of missing a complete gene structure within any single segment length.  
 
-A separate directory is created for every contig which houses the corresponding contig-specific subset of the data, and additional subdirectories will exist where long contigs were further processed into overlapping chunks.
-
-A summary of the partitions is provided in the *partitions_list.out* file (parameter to *--partition_listing*).  This file is used by subsequent scripts to identify all the partitioned inputs.
-
-
-### Generating the EVM Command Set
-
-To run EVM on each of the data partitions, first create a list of commands to be executed.  Why do we create this command list instead of just executing the commands?  By creating the list of commands to be executed, we provide the ability to subsequently run these commands either locally or on the computing grid.  The choice of execution is described further below.  First, create the list of commands as follows:
-
-```    
-     $EVM_HOME/EvmUtils/write_EVM_commands.pl --genome genome.fasta --weights `pwd`/weights.txt \
-           --gene_predictions gene_predictions.gff3 --protein_alignments protein_alignments.gff3 \
-           --transcript_alignments transcript_alignments.gff3 \
-           --output_file_name evm.out  --partitions partitions_list.out >  commands.list
 
 Use -h with this script to examine all the various options.  Additional options of interest includes:
-      
+
+```      
     --stop_codons        :list of stop codons that provide valid stops (default: TAA,TGA,TAG)   
 
 For organisms such as Tetrahymena, where only a single stop codon is used as 'stop', you would define that single stop codon with the above option.  The others are read thru.
@@ -165,32 +152,14 @@ For organisms such as Tetrahymena, where only a single stop codon is used as 'st
     --reverseStrandOnly
 ```
 
-The *evm.out* parameter value above indicates the name of the output file to be written during each of the EVM executions.
 
-The commands are written to the *commands.list* file as stdout.  These commands can be executed locally or on a computing grid.  To run the commands in parallel on the grid (fastest, usually), run all the commands in the 'commands.list' file using whatever mechanism you have for running commands on your computing grid.
-
-If you would must run the commands serially and locally, run the following:
-
-```
-     $EVM_HOME/EvmUtils/execute_EVM_commands.pl commands.list | tee run.log
-```
-
-The exit value (0 for success) for each command is reported by stdout and captured in the *run.log* file above.
-
-Whichever method you choose, be sure that the jobs all execute successfully before proceeding.  
-
-### Combining the Partitions
-
-The data sets corresponding to single contigs partitioned into overlapping segments must be joined into single outputs, and redundant or discrepant predictions in the overlapping regions of segments must be resolved.  This operation is performed by the following utility run like so:
-
-```
-   $EVM_HOME/EvmUtils/recombine_EVM_partial_outputs.pl --partitions partitions_list.out --output_file_name evm.out
-```
-
-### Convert to GFF3 Format
 
 The raw output provided by EVM describes the consensus gene structures in a tab-delimited format, listing each exon with the set of evidences that fully support each exon structure. An example gene structure in this raw format is shown below:
  
+A separate directory is created under '${mySampleID}.partitions/'  for every contig which houses the corresponding contig-specific subset of the data, and additional subdirectories will exist where long contigs were further processed into overlapping chunks.
+
+
+
 ``` 
   # EVM prediction: 80081-81514 orient(+) score(5464) noncoding_equivalent(442) raw_noncoding(2193) offset(1751)
   80081   80104   initial+        1       3       glimmerA_ID=cds_of_1954.m01308;Parent=1954.m01308
