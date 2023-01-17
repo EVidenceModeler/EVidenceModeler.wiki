@@ -115,6 +115,8 @@ If you have high quality genewise alignments, perhaps weight that between 2 and 
 
 If you have RNA-Seq data and have reconstructed transcripts using a method such as [Stringtie](https://ccb.jhu.edu/software/stringtie/) or [PASA](http://pasapipeline.github.io), you can use [TransDecoder](http://transdecoder.github.io) to identify likely coding regions and to prepare a GFF3 file corresponding to the corresponding protein-coding gene structures.  This GFF3 file (with the genome as the reference coordinate system) should be provided to EVM as the evidence type 'OTHER_PREDICTION'.
 
+If using PASA, this can be done simply by running the [ORF extraction utility](https://github.com/PASApipeline/PASApipeline/wiki/PASA_abinitio_training_sets) subsequent to the standard PASA alignment assembly pipeline. The resulting 'pasa.assemblies.fasta.transdecoder.genome.gff3' GFF3 file can be used with EVM as the 'OTHER_PREDICTION' type.
+
 
 ## Running EVM
 
