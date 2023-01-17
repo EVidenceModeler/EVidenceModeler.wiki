@@ -176,6 +176,25 @@ The final aggregated EVM outputs are organized in the working directory as follo
 
 >For most efficient navigation of the gene structures in IGV, first 'bgzip' compress and 'tabix' index the .bed.gz file. View the .bed.gz file in IGV.
 
+## Genome annotation leveraging RNA-seq only!
+
+Nowadays, RNA-seq is ubiquitous and, if you have transcriptome data across diverse tissues, timepoints, conditions, etc., such that you can detect expression for most genes and hence gene structure info for most genes solely based on transcriptome sequencing data, it may be possible to effectively annotate your genome leveraging RNA-seq alone. However - if genes aren't expressed, they remain hidden within the genome, and ab initio gene prediction coupled with protein alignments may be needed to reveal them!
+
+Our RNA-seq-only approach to gene structure annotation involves EVM and PASA with the following steps:
+
+- First run PASA to generate alignment assemblies (using Stringtie and/or Trinity de novo assembled transcripts from the RNA-seq data)
+- Second, run EVM using just two inputs:
+    -  PASA alignment assemblies (in GFF3-alignment format) as TRANSCRIPT type (result from standard PASA alignment assembly pipeline)
+    -  PASA Orf structures (in GFF3-gene-structure format) as OTHER_PREDICTION type (result from [PASA Orf construction](https://github.com/PASApipeline/PASApipeline/wiki/PASA_abinitio_training_sets)
+
+The weights file might look like so:
+```
+OTHER_PREDICTION	transdecoder	                        1
+TRANSCRIPT	        assembler-PASA                  	1
+```
+
+- Finally, import the EVM gene structures as your genome annotation into PASA for doing the [annotation comparison and annotation update](https://github.com/PASApipeline/PASApipeline/wiki/PASA_genome_annotation) steps to incorporate UTRs and alternative splice variants.
+
 ## Referencing EVM
 
 Haas et al. Automated eukaryotic gene structure annotation using EVidenceModeler and the Program to Assemble Spliced Alignments.  [Genome Biology 2008, 9:R7doi:10.1186/gb-2008-9-1-r7.](http://genomebiology.com/2008/9/1/R7)
