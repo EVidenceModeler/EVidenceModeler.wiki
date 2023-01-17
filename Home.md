@@ -10,7 +10,6 @@ Inputs to EVM include the genome sequence, gene predictions and alignment data i
 
 ## Obtaining and Installing EVM
 
-
 EVM can easily be obtained from the [GitHub EVM Release site](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
 
 After downloading the software, untar-gunzip at its permanent location, ie. /usr/local/bin  This location will be referred to below as $EVM_HOME.
@@ -175,6 +174,7 @@ The final aggregated EVM outputs are organized in the working directory as follo
 - ${mySampleID}.EVM.pep and .cds -  protein and CDS sequences for EVM predictions in FASTA format.
 - ${mySampleID}.EVM.bed - EVM gene structure outputs in BED format for viewing in [IGV](https://software.broadinstitute.org/software/igv/).
 
+>For most efficient navigation of the gene structures in IGV, first 'bgzip' compress and 'tabix' index the .bed.gz file. View the .bed.gz file in IGV.
 
 ## Referencing EVM
 
