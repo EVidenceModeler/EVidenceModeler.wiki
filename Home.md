@@ -41,7 +41,7 @@ Contig1	genemark	CDS	27227	27475	.	+	0	ID=cds_of_1.m000024;Parent=1.m000024
 
 - example of spliced alignment gff3 formatting:
 ```
-Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	3052	3229	71.35	+	. ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 128 294
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	3052	3229	71.35	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 128 294
 Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2882	2931	84.00	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 295 344
 Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2740	2794	83.64	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 345 399
 Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2528	2587	88.33	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 400 459
