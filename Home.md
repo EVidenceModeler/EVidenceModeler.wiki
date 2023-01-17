@@ -11,17 +11,52 @@ Inputs to EVM include the genome sequence, gene predictions and alignment data i
 ## Obtaining and Installing EVM
 
 
-Download EVM [EVM-GitHub-download](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
+[Download EVM](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
 After downloading the software, untar-gunzip at its permanent location, ie. /usr/local/bin  This location will be referred to below as $EVM_HOME.
 
-- To fully leverage high quality transcript alignments, you should download and install [PASA](http://pasa.sf.net)
+Run 'make' in the software base directory to compile the included ParaFly plugin for parallel command execution.
+
+- To fully leverage high quality transcript alignments, you should download and install [PASA](http://pasa.sf.net) - more on use of PASA included below.
 
 ## Preparing Inputs to EVM
 
 
-EVM requires genome sequences in Fasta format and all gene structures and alignment evidences described in [GFF3](http://www.sequenceontology.org/gff3.shtml) format.
+EVM requires genome sequences in Fasta format and all gene structures and alignment evidences described in [GFF3](http://www.sequenceontology.org/gff3.shtml) format. Note the gff3 format for spliced alignments and gene structures are very different - see examples in the [included test data](https://github.com/EVidenceModeler/EVidenceModeler/tree/master/testing) and as shown below.
 
-Sample data corresponding to the Rice genome are provided in the EVM distribution and can be downloaded as [EVM_sample_data](https://github.com/EVidenceModeler/EVM_sample_data) by running 'make large_sample_data' in the EVM software base directory.
+- example of Gene structure gff3 formatting:
+
+```
+Contig1	genemark	gene	26023	29114	.	+	.	ID=1.tPRED000024;Name=genemark model 1.m000024
+Contig1	genemark	mRNA	26023	29114	.	+	.	ID=1.m000024;Parent=1.tPRED000024
+Contig1	genemark	exon	26023	26402	.	+	.	ID=1.e153;Parent=1.m000024
+Contig1	genemark	CDS	26023	26402	.	+	0	ID=cds_of_1.m000024;Parent=1.m000024
+Contig1	genemark	exon	26872	26978	.	+	.	ID=1.e154;Parent=1.m000024
+Contig1	genemark	CDS	26872	26978	.	+	2	ID=cds_of_1.m000024;Parent=1.m000024
+Contig1	genemark	exon	27082	27137	.	+	.	ID=1.e155;Parent=1.m000024
+Contig1	genemark	CDS	27082	27137	.	+	1	ID=cds_of_1.m000024;Parent=1.m000024
+Contig1	genemark	exon	27227	27475	.	+	.	ID=1.e156;Parent=1.m000024
+Contig1	genemark	CDS	27227	27475	.	+	0	ID=cds_of_1.m000024;Parent=1.m000024
+...
+```
+
+- example of spliced alignment gff3 formatting:
+```
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	3052	3229	71.35	+	. ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 128 294
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2882	2931	84.00	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 295 344
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2740	2794	83.64	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 345 399
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2528	2587	88.33	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 400 459
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2353	2412	90.00	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 460 519
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	2164	2262	83.00	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 520 619
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	1868	1935	95.59	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 620 687
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	1698	1747	90.00	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 688 737
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	1486	1603	78.81	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 738 855
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	987	1130	69.86	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 856 998
+Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	179	201	60.87	+	.	ID=match.gap2.plant_gene_index.11282006.fasta.5;Target=ZMGI:TC311907 999 1021
+...
+```
+
+
+Larger sample data corresponding to the Rice genome are available and can be downloaded as [EVM_sample_data](https://github.com/EVidenceModeler/EVM_sample_data) by running 'make large_sample_data' in the EVM software base directory.
 
 
 ## The Evidence Weights File
