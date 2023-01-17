@@ -72,12 +72,18 @@ The weights file has three columns including the evidence class, type, and weigh
    ABINITIO_PREDICTION      twinscan                        1
    ABINITIO_PREDICTION      glimmerHMM                      1
    PROTEIN                  spliced_protein_alignments      1
-   PROTEIN                  genewise_protein_alignments     5
+   PROTEIN                  genewise_protein_alignments     2
    TRANSCRIPT               spliced_transcript_alignments   1
    TRANSCRIPT               PASA_transcript_assemblies      10
-   OTHER_PREDICTION         PASA_transdecoder               1
+   OTHER_PREDICTION         PASA_transdecoder               5
 ```
 
+### Evidence types
+
+- ABINITIO_PREDICTION : gene predictions derived from ab initio gene predictors.  These provide evidence for predicted gene structures (introns and exons), coding regions, and intergenic non-coding regions (regions devoid of ab initio predictions).
+
+
+### Weights
 
 The weights can be set intuitively (ie. weight(pasa) >> weight (protein) >= weight(prediction)).
 
