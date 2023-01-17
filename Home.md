@@ -152,12 +152,12 @@ For organisms such as Tetrahymena, where only a single stop codon is used as 'st
     --reverseStrandOnly
 ```
 
+## EVM outputs
 
-
-The raw output provided by EVM describes the consensus gene structures in a tab-delimited format, listing each exon with the set of evidences that fully support each exon structure. An example gene structure in this raw format is shown below:
  
 A separate directory is created under '${mySampleID}.partitions/'  for every contig which houses the corresponding contig-specific subset of the data, and additional subdirectories will exist where long contigs were further processed into overlapping chunks.
 
+The raw output (named 'evm.out') provided by EVM for each contig describes the consensus gene structures in a tab-delimited format, listing each exon with the set of evidences that fully support each exon structure. An example gene structure in this raw format is shown below:
 
 
 ``` 
@@ -168,21 +168,12 @@ A separate directory is created under '${mySampleID}.partitions/'  for every con
   81026   81170   internal+       1       1       gap2-Ceres.arab.cdna/32440./match.gap2.Ceres.arab.cdna.24436708,gap2-GUDB.arab/arab:NP169299/match.gap2.GUDB.arab.14861314,genemarkHMM_ID=cds_of_1954.m00088;Parent=1954.m00088,genscan+_ID=cds_of_1954.m00156;Parent=1954.m00156,nap-nraa/GP:20198307/match.nap.nraa.48729935,nap-nraa/PIR:C84824/match.nap.nraa.48729925
   81258   81514   terminal+       2       3       genemarkHMM_ID=cds_of_1954.m00088;Parent=1954.m00088,glimmerA_ID=cds_of_1954.m01308;Parent=1954.m01308
 ```
-                                                                                                                               
-This output is found as the *evm.out* (*--output_file_name* value above) in each contig directory.  The raw outputs can be converted to the standard GFF3 format like so:
 
-```
-   $EVM_HOME/EvmUtils/convert_EVM_outputs_to_GFF3.pl  --partitions partitions_list.out --output evm.out  --genome genome.fasta
-```
+The final aggregated EVM outputs are organized in the working directory as follows:
 
-After running the above script, an *evm.out.gff3* file will exist in each of the contig directories.
-
-
-You can combine these gff3 files into a single output file like so:
-
-```
-     find . -regex ".*evm.out.gff3" -exec cat {} \; > EVM.all.gff3
-```
+- ${mySampleID}.EVM.gff3 - EVM gene structure outputs in GFF3-gene-structure format.
+- ${mySampleID}.EVM.pep and .cds -  protein and CDS sequences for EVM predictions in FASTA format.
+- ${mySampleID}.EVM.bed - EVM gene structure outputs in BED format for viewing in [IGV](https://software.broadinstitute.org/software/igv/).
 
 
 ## Referencing EVM
