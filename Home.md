@@ -65,16 +65,17 @@ Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	179	201	60.87	+	.	ID=matc
 ## The Evidence Weights File
 
   
-The weights file has three columns including the evidence class, type, and weight.  The class parameter can be one of the following: ABINITIO_PREDICTION, PROTEIN, or TRANSCRIPT.  These are the only input types accepted by EVM currently.  An example weight file looks like so:
+The weights file has three columns including the evidence class, type, and weight.  The class parameter can be one of the following: ABINITIO_PREDICTION, OTHER_PREDICTION, PROTEIN, or TRANSCRIPT.  These are the only input types accepted by EVM currently.  An example weight file looks like so (tab-delimited):
 
 ```
-   ABINITIO_PREDICTION      augustus       1
-   ABINITIO_PREDICTION      twinscan       1
-   ABINITIO_PREDICTION      glimmerHMM      1
-   PROTEIN         spliced_protein_alignments 1
-   PROTEIN         genewise_protein_alignments   5
-   TRANSCRIPT      spliced_transcript_alignments      1
-   TRANSCRIPT      PASA_transcript_assemblies      10
+   ABINITIO_PREDICTION      augustus                        1
+   ABINITIO_PREDICTION      twinscan                        1
+   ABINITIO_PREDICTION      glimmerHMM                      1
+   PROTEIN                  spliced_protein_alignments      1
+   PROTEIN                  genewise_protein_alignments     5
+   TRANSCRIPT               spliced_transcript_alignments   1
+   TRANSCRIPT               PASA_transcript_assemblies      10
+   OTHER_PREDICTION         PASA_transdecoder               1
 ```
 
 
