@@ -56,7 +56,7 @@ Contig1	gap2-plant_gene_index.11282006.fasta	EST_match	179	201	60.87	+	.	ID=matc
 ...
 ```
 
-Format converters for popular gene predictors and alignment utilities](EVM format converters) are available in EVM.  If it's missing one, just [ask and provide an example](https://groups.google.com/forum/#!forum/evidencemodeler-users).
+[Format converters for popular gene predictors and alignment utilities](EVM_format_converters) are available in EVM.  If it's missing one, just [ask and provide an example](https://groups.google.com/forum/#!forum/evidencemodeler-users).
 
 
 >Larger sample data corresponding to the Rice genome are available and can be downloaded as [EVM_sample_data](https://github.com/EVidenceModeler/EVM_sample_data) by running 'make large_sample_data' in the EVM software base directory.
