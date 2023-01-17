@@ -10,7 +10,9 @@ Inputs to EVM include the genome sequence, gene predictions and alignment data i
 
 ## Obtaining and Installing EVM
 
-EVM can easily be obtained from the [GitHub EVM Release site](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
+[Docker or Singularity](EVM_docker_and_singularity) images are provided for running EVM and are the easiest way to run EVM, requiring no additional software installation.
+
+Otherwise, EVM can easily be obtained from the [GitHub EVM Release site](https://github.com/EVidenceModeler/EVidenceModeler/releases).  
 
 After downloading the software, untar-gunzip at its permanent location, ie. /usr/local/bin  This location will be referred to below as $EVM_HOME.
 
