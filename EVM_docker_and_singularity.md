@@ -36,4 +36,4 @@ Singularity is easier and safer to use than Docker, and is our preferred method 
                    --overlapSize 10000
 ```
 
-
+>Small sample data for the above examples can be found [here](https://github.com/EVidenceModeler/EVidenceModeler/tree/master/testing).
