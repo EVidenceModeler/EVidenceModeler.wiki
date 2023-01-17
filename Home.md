@@ -120,22 +120,23 @@ If using PASA, this can be done simply by running the [ORF extraction utility](h
 
 ## Running EVM
 
-Now that you have generated all the required inputs to EVM, you are ready to execute the system.  Running EVM involves the following steps: partitioning the inputs into smaller data sets, creating a series of commands to execute (for grid or local execution), executing EVM on each of the partitioned data sets, and finally combining the outputs.  Each of these steps is described below.
+Now that you have generated all the required inputs to EVM, you are ready to execute the system.  EVM execution performs the following steps: partitioning the inputs into smaller more efficiently processed chunks, executing EVM on each of the partitioned data sets (in parallel), and finally combining the outputs.  The genome sequences and gff3 files are partitioned based on individual contigs, and large contigs are segmented into smaller overlapping chunks. The final outputs include the EVM gene predictions in GFF3 format and protein and CDS sequences in FASTA format.
 
-### Partitioning the Inputs
-
-
-The genome sequences and gff3 files are partitioned based on individual contigs, and large contigs are segmented into smaller overlapping chunks.  Partition the data like so:
+Run EVM like so:
 
 ```
-   $EVM_HOME/EvmUtils/partition_EVM_inputs.pl --genome genome.fasta \
-        --gene_predictions gene_predictions.gff3 --protein_alignments protein_alignments.gff3 \
+   $EVM_HOME/EVidenceModeler \
+        --sample_id mySampleID \
+        --genome genome.fasta \
+        --gene_predictions gene_predictions.gff3 \
+        --protein_alignments protein_alignments.gff3 \
         --transcript_alignments transcript_alignments.gff3 \
-        --segmentSize 100000 --overlapSize 10000 --partition_listing partitions_list.out
+        --segmentSize 100000 \
+        --overlapSize 10000 
 ```
 
     
-To reduce memory requirements, the *--segmentSize* parameter should be set to less than 1 Mb.  The *--overlapSize* should be set to a length at least two standard deviations greater than the expected gene length, to minimize the likelihood of missing a complete gene structure within any single segment length.  
+>To reduce memory requirements, the *--segmentSize* parameter should be set to less than 1 Mb.  The *--overlapSize* should be set to a length at least one or two expected gene lengths, to minimize the likelihood of missing a complete gene structure within any single segment length.  
 
 A separate directory is created for every contig which houses the corresponding contig-specific subset of the data, and additional subdirectories will exist where long contigs were further processed into overlapping chunks.
 
