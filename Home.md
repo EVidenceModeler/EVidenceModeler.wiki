@@ -123,6 +123,10 @@ If using PASA, this can be done simply by running the [ORF extraction utility](h
 
 Now that you have generated all the required inputs to EVM, you are ready to execute the system.  EVM execution performs the following steps: partitioning the inputs into smaller more efficiently processed chunks, executing EVM on each of the partitioned data sets (in parallel), and finally combining the outputs.  The genome sequences and gff3 files are partitioned based on individual contigs, and large contigs are segmented into smaller overlapping chunks. The final outputs include the EVM gene predictions in GFF3 format and protein and CDS sequences in FASTA format.
 
+
+>Note, you'll likely have multiple different sources of gene predictions and alignments in different files.  EVidenceModeler currently only accepts single input files for the different evidence types (unfortunately), and so you'll need to concatenate your predictions and alignments into individual files, respectively.  The 2nd column should indicate the evidence type and this should match up identically with what is specified in the weights file.
+
+
 Run EVM like so:
 
 ```
