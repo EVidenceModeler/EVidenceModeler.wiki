@@ -123,6 +123,17 @@ If using PASA, this can be done simply by running the [ORF extraction utility](h
 - Also include the pasa alignment assembly gff3 as TRANSCRIPT type.
 
 
+## ** Before running EVM **
+
+EVM doesn't perform magic. It relies on having high quality evidence as input in order to provide high quality (ideally better) predictions as output. Be sure that the evidence input to EVM is of sufficient quality.  This means that your ab initio predictions have high exon accuracy and reasonable gene prediction accuracy. Likewise, if you're providing protein alignments, make sure these alignments look to provide good evidence for underlying homologous gene structures.
+
+How do I do this?
+
+- Look at your data.  Upload into [IGV](https://igv.org/) and see how the gene structures agree and differ among the evidence that you're inputting.  I find that '.bed' formatted files work best for viewing in IGV.  EVidenceModeler comes with a couple of gff3->bed conversion toos.  For gene prediction style gff3 inputs, you can convert to bed using: 'EVidenceModeler/EvmUtils/gene_gff3_to_bed.pl'.  For alignment gff3 formatting (eg. the TRANSCRIPT and PROTEIN evidence types), you can use 'EVidenceModeler/EvmUtils/transcript_gff3_to_bed.pl'.
+
+- Examine exon and gene prediction accuracy for your input gene predictions. This would require that you have a gold standard to evaluate accuracy with. One way to put together such a gold standard set for benchmarking is to use [BUSCO](https://busco.ezlab.org/) and identify genes in your genome that represent core orthologs. Using these core ortholog complete gene structures, evaluate your input ab initio predictions and ensure that they are providing high quality evidence. If not, then retraining them is required. If you need to retrain, try creating a training set based on high quality transcriptome (rna-seq) based evidence such as by using this module within [PASA](https://github.com/PASApipeline/PASApipeline/wiki/PASA_abinitio_training_sets).
+
+
 ## Running EVM
 
 Now that you have generated all the required inputs to EVM, you are ready to execute the system.  EVM execution performs the following steps: partitioning the inputs into smaller more efficiently processed chunks, executing EVM on each of the partitioned data sets (in parallel), and finally combining the outputs.  The genome sequences and gff3 files are partitioned based on individual contigs, and large contigs are segmented into smaller overlapping chunks. The final outputs include the EVM gene predictions in GFF3 format and protein and CDS sequences in FASTA format.
