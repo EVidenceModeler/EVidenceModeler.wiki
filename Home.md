@@ -125,7 +125,7 @@ If using PASA, this can be done simply by running the [ORF extraction utility](h
 
 ## ** Before running EVM **
 
-EVM doesn't perform magic. It relies on having high quality evidence as input in order to provide high quality (ideally better) predictions as output. Be sure that the evidence input to EVM is of sufficient quality.  This means that your ab initio predictions have high exon accuracy and reasonable gene prediction accuracy. Likewise, if you're providing protein alignments, make sure these alignments look to provide good evidence for underlying homologous gene structures.
+EVM relies on having high quality evidence as input in order to provide high quality (ideally better) predictions as output. Be sure that the evidence input to EVM is of sufficient quality.  This means that your ab initio predictions have high exon accuracy and reasonable gene prediction accuracy. Likewise, if you're providing protein alignments, make sure these alignments look to provide good evidence for underlying homologous gene structures.
 
 How do I do this?
 
