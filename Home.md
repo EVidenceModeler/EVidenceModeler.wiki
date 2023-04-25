@@ -224,8 +224,9 @@ TRANSCRIPT	        assembler-PASA                  	1
 
 ## Referencing EVM
 
-Haas et al. Automated eukaryotic gene structure annotation using EVidenceModeler and the Program to Assemble Spliced Alignments.  [Genome Biology 2008, 9:R7doi:10.1186/gb-2008-9-1-r7.](https://pubmed.ncbi.nlm.nih.gov/18190707/)
+- The EVM paper: Haas et al. Automated eukaryotic gene structure annotation using EVidenceModeler and the Program to Assemble Spliced Alignments.  [Genome Biology 2008, 9:R7doi:10.1186/gb-2008-9-1-r7.](https://pubmed.ncbi.nlm.nih.gov/18190707/)
 
+- Using EVM along with PASA for genome annotation: [Approaches to Fungal Genome Annotation, Mycology. 2011 Oct 3; 2(3): 118–141](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3207268/)
 
 ## Google forum for EVM discussion and technical support
 
