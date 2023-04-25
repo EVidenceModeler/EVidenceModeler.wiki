@@ -8,6 +8,12 @@ The EVidenceModeler (aka EVM) software combines ab intio gene predictions and pr
 
 Inputs to EVM include the genome sequence, gene predictions and alignment data in GFF3 format, and a list of numeric weight values to be applied to each type of evidence.  The weights can be configured manually.
 
+Ideally, inputs should include:
+-  at least 3 different ab initio predictors, such as among: [GlimmerHMM](http://www.cbcb.umd.edu/software/GlimmerHMM), [SNAP](http://homepage.mac.com/iankorf/), [Augustus](http://augustus.gobics.de/), [GeneMarkHMM](http://exon.biology.gatech.edu/hmmchoice.html), and [FGeneSH](http://linux1.softberry.com/berry.phtml?topic=fgenesh&group=programs&subgroup=gfind).
+- RNA-seq alignments (alignment assemblies from [PASA](https://github.com/PASApipeline/PASApipeline/wiki)
+- Protein *spliced* alignments (for example, running [miniprot](https://github.com/lh3/miniprot) with a relevant [protein database])(https://www.uniprot.org/)
+
+
 ## Obtaining and Installing EVM
 
 [Docker or Singularity](EVM_docker_and_singularity) images are provided for running EVM and are the easiest way to run EVM, requiring no additional software installation.
