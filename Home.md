@@ -11,7 +11,7 @@ Inputs to EVM include the genome sequence, gene predictions and alignment data i
 Ideally, inputs should include:
 -  at least 3 different ab initio predictors, such as among: [GlimmerHMM](http://www.cbcb.umd.edu/software/GlimmerHMM), [SNAP](http://homepage.mac.com/iankorf/), [Augustus](http://augustus.gobics.de/), [GeneMarkHMM](http://exon.biology.gatech.edu/hmmchoice.html), and [FGeneSH](http://linux1.softberry.com/berry.phtml?topic=fgenesh&group=programs&subgroup=gfind).
 - RNA-seq alignments (alignment assemblies from [PASA](https://github.com/PASApipeline/PASApipeline/wiki)
-- Protein *spliced* alignments (for example, running [miniprot](https://github.com/lh3/miniprot) with a relevant [protein database])(https://www.uniprot.org/)
+- Protein *spliced* alignments (for example, running [miniprot](https://github.com/lh3/miniprot) with a relevant [protein database](https://www.uniprot.org/)
 
 
 ## Obtaining and Installing EVM
