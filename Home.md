@@ -233,5 +233,8 @@ TRANSCRIPT	        assembler-PASA                  	1
 - Visit and use our Google group: [https://groups.google.com/forum/\#!forum/evidencemodeler-users](https://groups.google.com/forum/#!forum/evidencemodeler-users) for assistance and subscribe for announcements of new releases.
 
 
+## Alternatives to EVM:
+
+- [GINGER: an integrated method for high-accuracy prediction of gene structure in higher eukaryotes at the gene and exon level](https://academic.oup.com/dnaresearch/article/30/4/dsad017/7227702) Takeaki Taniguchi, Miki Okuno, Takahiro Shinoda, Fumiya Kobayashi, Kazuki Takahashi, Hideaki Yuasa, Yuta Nakamura, Hiroyuki Tanaka, Rei Kajitani, Takehiko Itoh
 
 
