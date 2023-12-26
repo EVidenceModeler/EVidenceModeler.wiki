@@ -1,5 +1,8 @@
 # EVidenceModeler (EVM)
 
+>Note, EVidenceModeler (EVM) is no longer being maintained or supported.  Please seek [alternatives](https://github.com/EVidenceModeler/EVidenceModeler/wiki#alternatives-to-evm) as necessary.
+
+
 <img src="https://raw.githubusercontent.com/wiki/EVidenceModeler/EVidenceModeler/logo/evm.jpg" height=200 />
 
 ## Introduction to EVM
