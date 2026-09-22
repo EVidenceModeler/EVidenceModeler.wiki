@@ -2,6 +2,8 @@
 
 >Note, EVidenceModeler (EVM) is no longer being maintained or supported.  Please seek [alternatives](https://github.com/EVidenceModeler/EVidenceModeler/wiki#alternatives-to-evm) as necessary.
 
+>Also note there is now a RUST implementation separately available at [https://github.com/hyphaltip/EVidenceModeler_rust](https://github.com/hyphaltip/EVidenceModeler_rust)
+
 
 <img src="https://raw.githubusercontent.com/wiki/EVidenceModeler/EVidenceModeler/logo/evm.jpg" height=200 />
 
